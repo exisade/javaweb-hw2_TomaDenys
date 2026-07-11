@@ -1,0 +1,46 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.example'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.h2database:h2:2.2.224'
+}
+
+application {
+    mainClass = 'com.example.db.DatabaseQueryService'
+}
+
+tasks.register('initDb', JavaExec) {
+    group = 'database'
+    description = 'Creates the database schema by executing sql/init_db.sql'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.db.DatabaseInitService'
+}
+
+tasks.register('populateDb', JavaExec) {
+    group = 'database'
+    description = 'Fills the database with sample data by executing sql/populate_db.sql'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.db.DatabasePopulateService'
+}
+
+tasks.register('queryDb', JavaExec) {
+    group = 'database'
+    description = 'Runs every query in DatabaseQueryService and prints the results'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.db.DatabaseQueryService'
+}
